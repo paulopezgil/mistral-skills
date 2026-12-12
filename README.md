@@ -7,6 +7,7 @@ Personal skills for [Mistral Vibe](https://chat.mistral.ai), following the open 
 | Skill | Description |
 |---|---|
 | [skill-creator-pro](skill-creator-pro/) | Modern skill creator following Anthropic's progressive disclosure standard. For creating, updating, deleting, restructuring, or reviewing Skills. |
+| [llm-wiki](llm-wiki/) | Create and maintain an LLM wiki: a folder of interlinked Markdown pages an agent compiles from raw sources and keeps current via ingest/query/lint. |
 
 ## Usage
 
