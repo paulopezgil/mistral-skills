@@ -1,26 +1,42 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Trade-off analysis</title>
-    <style>
-:root { font-family: Inter, system-ui, sans-serif; color: #111827; background: #f8fafc; }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade-off Analysis</title>
+<style>
+:root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #16202c; background: #f6f7f9; }
 body { margin: 0; }
-main { max-width: 720px; margin: 0 auto; padding: 28px 18px 60px; }
-h1 { font-size: 1.2rem; margin: 0 0 14px; }
-.core { font-size: 1.02rem; font-weight: 600; background: #eff6ff; border-left: 3px solid #2563eb; padding: 12px 16px; border-radius: 0 10px 10px 0; line-height: 1.5; }
-h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: #6b7280; margin: 26px 0 10px; }
-.example { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px 18px; font-size: .93rem; line-height: 1.55; }
-.apply { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 18px; font-size: .93rem; line-height: 1.55; }
-.apply ol { margin: 8px 0 0; padding-left: 20px; }
-.apply li { margin: 6px 0; }
-.backlink { display: block; color: #2563eb; font-size: .8rem; text-decoration: none; margin-bottom: 18px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 36px 24px 64px; }
+.backlink { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+.backlink a { color: #1d4ed8; text-decoration: none; }
+.backlink a:hover { text-decoration: underline; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+.source { display: inline-block; background: #e2e8f0; color: #334155; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin: 0 0 22px; }
+h2 { font-size: 19px; margin: 28px 0 8px; color: #334155; }
+h3 { font-size: 15px; margin: 20px 0 6px; color: #475569; }
+p { font-size: 15px; line-height: 1.7; }
+ul { padding-left: 22px; }
+li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+strong { font-weight: 600; }
+u { text-decoration-thickness: 2px; text-decoration-color: #d4a72c; }
+a { color: #1d4ed8; }
 </style>
-  </head>
-  <body>
-    <main>
-      <a class="backlink" href="../level-1.html">← Fundamentals of Software Architecture</a><h1>Trade-off analysis</h1><div class="core">Interiorize: There are no good or bad architectures, only architectures that fit or do not fit a given context; every choice maximizes something at the cost of something else, and the mark of an architect is naming the cost.</div><h2>Worked example</h2><div class="example">Microservices maximize independence (deploy, scale, and own services separately) at the cost of operations: distributed data, network latency, and monitoring for a fleet of services. For a 200-person product company that trade is usually worth it; for a solo developer&#x27;s CRUD app it is pure cost with no benefit, and the &quot;worse&quot; layered style is the better architecture. The same reasoning applies inside a single choice: choosing availability over consistency in your chatbot&#x27;s order flow means some customers may see stale stock, and that must be a stated consequence, not a surprise.</div><h2>Apply it to your project</h2><div class="apply">Take a real choice you are currently facing in your project and make the trade-off explicit:<ol><li>What does each option maximize, and what does each one cost? Name the cost in operational terms (hours, money, failure modes).</li><li>Which architecture characteristics of your system decide the winner? (If you cannot name them, list them first: see the architecture characteristics card.)</li><li>Write the winner and the sacrificed alternative as one sentence: it is ready to become an ADR.</li></ol></div>
-    </main>
-  </body>
+</head>
+<body>
+<div class="wrap">
+<p class="backlink">&larr; <a href="../index.html">Fundamentals of Software Architecture</a></p>
+<h1>Trade-off Analysis</h1>
+<span class="source">Chapters 2, 4, 18</span>
+<h2>Idea</h2>
+<p><u>Every architecture decision is a trade-off</u>. There is no &quot;best&quot; architecture, only the best fit for a set of characteristics at a point in time. The architect&#x27;s core skill is making the trade-offs explicit and choosing deliberately.</p>
+<h2>How it works</h2>
+<p>1. Identify the <a href="../architecture-characteristics.html">architecture characteristics</a> that matter for this system.</p>
+<p>2. Rank them: you cannot maximize them all at once.</p>
+<p>3. For each decision, name what it <strong>gains</strong> and what it <strong>costs</strong>, in a sentence a stakeholder can read.</p>
+<p>4. Check the choice against the style ratings (Part II of the book) rather than against fashion.</p>
+<h2>Case study</h2>
+<p>The book&#x27;s two case studies end on opposite sides: the sandwich shop settles on a <strong>modular monolith</strong>, the auction house on <strong>distributed services</strong>, and <u>both answers are correct because their characteristics differ</u>.</p>
+</div>
+</body>
 </html>

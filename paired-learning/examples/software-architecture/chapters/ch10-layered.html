@@ -1,26 +1,52 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chapter 10 · Layered Architecture Style</title>
-    <style>
-:root { font-family: Inter, system-ui, sans-serif; color: #111827; background: #f8fafc; }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layered Architecture Style</title>
+<style>
+:root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #16202c; background: #f6f7f9; }
 body { margin: 0; }
-main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
-h1 { font-size: 1.25rem; margin: 0 0 6px; }
-.sub { color: #4b5563; font-size: .95rem; line-height: 1.55; margin: 0 0 20px; }
-h2 { font-size: .95rem; margin: 22px 0 8px; }
-ul { margin: 0; padding-left: 20px; }
-li { margin: 7px 0; font-size: .92rem; line-height: 1.5; }
-li b { font-weight: 600; }
-li span { color: #6b7280; }
-.backlink { display: block; color: #2563eb; font-size: .8rem; text-decoration: none; margin-bottom: 18px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 36px 24px 64px; }
+.backlink { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+.backlink a { color: #1d4ed8; text-decoration: none; }
+.backlink a:hover { text-decoration: underline; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+.source { display: inline-block; background: #e2e8f0; color: #334155; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin: 0 0 22px; }
+h2 { font-size: 19px; margin: 28px 0 8px; color: #334155; }
+h3 { font-size: 15px; margin: 20px 0 6px; color: #475569; }
+p { font-size: 15px; line-height: 1.7; }
+ul { padding-left: 22px; }
+li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+strong { font-weight: 600; }
+u { text-decoration-thickness: 2px; text-decoration-color: #d4a72c; }
+a { color: #1d4ed8; }
 </style>
-  </head>
-  <body>
-    <main>
-      <a class="backlink" href="../level-1.html">← Fundamentals of Software Architecture</a><h1>Chapter 10 · Layered Architecture Style</h1><p class="sub">The style most systems use without deciding to: separate concerns into horizontal layers, each doing one job. This chapter covers the four common layers, why layers must be closed, and the anti-pattern that quietly destroys the style&#x27;s benefits. Read it before defaulting to layers on your next project.</p><h2>The topology</h2><ul><li><b>Four common layers</b> <span>presentation (UI), business (rules), persistence (database code), database (schema). Sometimes a services layer between business and persistence, or a mediation layer between presentation and business.</span></li><li><b>Closed layers</b> <span>a request must pass through every layer on its way down: presentation may never call the database directly. This is what makes isolation and independence between layers possible.</span></li></ul><h2>Analysis</h2><ul><li><b>Strengths</b> <span>separation of concerns, isolation of technology changes per layer, teams organized by layer; overall a low-cost, widely understood default.</span></li><li><b>Weaknesses</b> <span>the whole monolith is deployed as one unit and typically scaled as one unit; layers add latency (each hop through closed layers costs a call).</span></li><li><b>The sinkhole anti-pattern</b> <span>if most requests just pass through one or more layers doing nothing (80% pass-through is the classic threshold), the layer adds cost with no isolation benefit. The exception: the presentation layer calling the database layer directly in special circumstances, only after proving the pass-through case.</span></li></ul><h2>When to use it</h2><ul><li><b>Good fit</b> <span>small-to-medium applications with a clear separation of concerns, or as the base for architecture-by-isolation (one style per bounded context).</span></li><li><b>Poor fit</b> <span>high scalability or availability demands, or domains where the business logic does not layer cleanly.</span></li></ul>
-    </main>
-  </body>
+</head>
+<body>
+<div class="wrap">
+<p class="backlink">&larr; <a href="../index.html">Fundamentals of Software Architecture</a></p>
+<h1>Layered Architecture Style</h1>
+<span class="source">Chapter 10</span>
+<h2>The style in one paragraph</h2>
+<p>Code is organized into <strong>horizontal layers</strong> with distinct roles, and <u>each layer serves only the layer directly above it</u>, forming a strict stack. It is the most common architecture in practice, partly because teams fall into it by default rather than by choice.</p>
+<h2>Topology</h2>
+<p>The classic four layers:</p>
+<ul>
+<li><strong>Presentation layer</strong>: user interface, API handling.</li>
+<li><strong>Business layer</strong>: business rules and logic.</li>
+<li><strong>Persistence layer</strong>: database access code.</li>
+<li><strong>Database layer</strong>: the actual data store.</li>
+</ul>
+<p><strong>Layers of isolation</strong> mean each layer <u>hides its implementation from the others</u>, so a layer&#x27;s internals can change without breaking the rest.</p>
+<h2>Watch out</h2>
+<p>The <strong>architecture sinkhole anti-pattern</strong>: most requests pass straight through every layer doing no work. If more than about <strong>20 percent</strong> of requests are pass-through, the layers are adding cost without value.</p>
+<p>Adding layers (a service layer, a REST front end) is fine, but each layer must justify its cost.</p>
+<h2>Characteristics ratings</h2>
+<p>Strengths: <strong>simplicity</strong>, <strong>testability</strong>, low overall cost. Weaknesses: <strong>scalability</strong>, <strong>elasticity</strong>, and <strong>fault tolerance</strong> are all low, and the whole application ships and scales as one unit.</p>
+<h2>When to use it</h2>
+<p>Small to medium systems with <u>no demanding elasticity or scalability characteristics</u>, or as a baseline to evolve from later.</p>
+<p>See also <a href="../concepts/architecture-characteristics.html">architecture characteristics</a> and <a href="../concepts/trade-off-analysis.html">trade-off analysis</a>.</p>
+</div>
+</body>
 </html>

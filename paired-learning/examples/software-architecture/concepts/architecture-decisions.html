@@ -1,26 +1,39 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Architecture decisions</title>
-    <style>
-:root { font-family: Inter, system-ui, sans-serif; color: #111827; background: #f8fafc; }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture Decisions (concept)</title>
+<style>
+:root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #16202c; background: #f6f7f9; }
 body { margin: 0; }
-main { max-width: 720px; margin: 0 auto; padding: 28px 18px 60px; }
-h1 { font-size: 1.2rem; margin: 0 0 14px; }
-.core { font-size: 1.02rem; font-weight: 600; background: #eff6ff; border-left: 3px solid #2563eb; padding: 12px 16px; border-radius: 0 10px 10px 0; line-height: 1.5; }
-h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: #6b7280; margin: 26px 0 10px; }
-.example { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px 18px; font-size: .93rem; line-height: 1.55; }
-.apply { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 18px; font-size: .93rem; line-height: 1.55; }
-.apply ol { margin: 8px 0 0; padding-left: 20px; }
-.apply li { margin: 6px 0; }
-.backlink { display: block; color: #2563eb; font-size: .8rem; text-decoration: none; margin-bottom: 18px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 36px 24px 64px; }
+.backlink { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+.backlink a { color: #1d4ed8; text-decoration: none; }
+.backlink a:hover { text-decoration: underline; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+.source { display: inline-block; background: #e2e8f0; color: #334155; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin: 0 0 22px; }
+h2 { font-size: 19px; margin: 28px 0 8px; color: #334155; }
+h3 { font-size: 15px; margin: 20px 0 6px; color: #475569; }
+p { font-size: 15px; line-height: 1.7; }
+ul { padding-left: 22px; }
+li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+strong { font-weight: 600; }
+u { text-decoration-thickness: 2px; text-decoration-color: #d4a72c; }
+a { color: #1d4ed8; }
 </style>
-  </head>
-  <body>
-    <main>
-      <a class="backlink" href="../level-1.html">← Fundamentals of Software Architecture</a><h1>Architecture decisions</h1><div class="core">Interiorize: An architecture decision is a rule that constrains how the system is built, and a decision that is not written down with its trade-offs is a rumor, not an architecture.</div><h2>Worked example</h2><div class="example">&quot;Only the business and services layers may access the database&quot; is a classic decision: it protects the database from ad-hoc queries, keeps persistence logic in one place, and makes it possible to swap the database technology without a system-wide hunt. The negative consequences are recorded too: direct access from other layers would be faster for some one-off reports, and that speed is what you consciously gave up. When the decision is challenged two years later, the ADR answers why it exists, instead of the team guessing or silently violating it.</div><h2>Apply it to your project</h2><div class="apply">Take your current project and write its first two ADRs:<ol><li>Which rule, if followed by everyone, would prevent the most future pain? (Candidates: who may touch the database, where business logic lives, how third-party APIs are wrapped.)</li><li>Which decision is your team currently repeating in every conversation because nobody wrote it down?</li><li>Write it as context, decision, consequences (including the negative ones), and store it with the code.</li></ol></div>
-    </main>
-  </body>
+</head>
+<body>
+<div class="wrap">
+<p class="backlink">&larr; <a href="../index.html">Fundamentals of Software Architecture</a></p>
+<h1>Architecture Decisions (concept)</h1>
+<span class="source">Chapter 19</span>
+<h2>Idea</h2>
+<p>An architecture decision is a choice that is <u>structurally important and hard to reverse</u>: communication protocols, data stores, style choices, granularity.</p>
+<h2>Why they go wrong</h2>
+<p>Most failures are human, not technical: indecision (<strong>covering your assets</strong>), relitigation (<strong>Groundhog Day</strong>), and loss (<strong>email-driven architecture</strong>). The missing piece is a durable, shared record.</p>
+<h2>The record</h2>
+<p>An <strong>ADR</strong> is one page per decision: context, options, decision, consequences. Keep it <u>in version control next to the code</u> so it stays visible, and let it age visibly too: a superseded ADR is information, not noise.</p>
+</div>
+</body>
 </html>

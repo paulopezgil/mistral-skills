@@ -1,26 +1,52 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chapter 19 · Architecture Decisions</title>
-    <style>
-:root { font-family: Inter, system-ui, sans-serif; color: #111827; background: #f8fafc; }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture Decisions</title>
+<style>
+:root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #16202c; background: #f6f7f9; }
 body { margin: 0; }
-main { max-width: 760px; margin: 0 auto; padding: 28px 18px 60px; }
-h1 { font-size: 1.25rem; margin: 0 0 6px; }
-.sub { color: #4b5563; font-size: .95rem; line-height: 1.55; margin: 0 0 20px; }
-h2 { font-size: .95rem; margin: 22px 0 8px; }
-ul { margin: 0; padding-left: 20px; }
-li { margin: 7px 0; font-size: .92rem; line-height: 1.5; }
-li b { font-weight: 600; }
-li span { color: #6b7280; }
-.backlink { display: block; color: #2563eb; font-size: .8rem; text-decoration: none; margin-bottom: 18px; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 36px 24px 64px; }
+.backlink { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+.backlink a { color: #1d4ed8; text-decoration: none; }
+.backlink a:hover { text-decoration: underline; }
+h1 { font-size: 26px; line-height: 1.25; margin: 0 0 10px; }
+.source { display: inline-block; background: #e2e8f0; color: #334155; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin: 0 0 22px; }
+h2 { font-size: 19px; margin: 28px 0 8px; color: #334155; }
+h3 { font-size: 15px; margin: 20px 0 6px; color: #475569; }
+p { font-size: 15px; line-height: 1.7; }
+ul { padding-left: 22px; }
+li { font-size: 15px; line-height: 1.6; margin: 4px 0; }
+strong { font-weight: 600; }
+u { text-decoration-thickness: 2px; text-decoration-color: #d4a72c; }
+a { color: #1d4ed8; }
 </style>
-  </head>
-  <body>
-    <main>
-      <a class="backlink" href="../level-1.html">← Fundamentals of Software Architecture</a><h1>Chapter 19 · Architecture Decisions</h1><p class="sub">Decisions are the constraints that keep a system coherent, and they disappear unless recorded. This chapter covers what kinds of decisions are worth making, what to let teams decide, and how to record decisions as ADRs so they survive. Read it before writing your first &quot;we will use X&quot; rule.</p><h2>The anatomy of a decision</h2><ul><li><b>Structure of a decision</b> <span>title, status, context (the problem and forces), decision (the rule itself, with trade-offs stated), consequences (including negative ones: every decision removes options).</span></li><li><b>Granularity</b> <span>the most important decisions concern control (who calls whom), coupling, and data; which framework or library is usually the least important decision, not the most.</span></li><li><b>Which decisions to make</b> <span>decisions worth recording are those with long-term consequences, broad impact, and difficult-to-change outcomes; let teams decide the rest.</span></li></ul><h2>Architecture Decision Records</h2><ul><li><b>ADR format</b> <span>a single-page document per decision: context, decision, and consequences, stored with the code so it is versioned and discoverable.</span></li><li><b>Lightweight on purpose</b> <span>an ADR is not a design document: it records the decision and its trade-offs, not the whole analysis that led there.</span></li><li><b>Decision review</b> <span>decisions decay; periodically revisit them and mark superseded ADRs rather than deleting them (the history is part of the knowledge).</span></li></ul><h2>Soft side</h2><ul><li><b>Defending decisions</b> <span>architects justify decisions with characteristics and trade-offs, not with authority; the ADR is the artifact that makes the reasoning inspectable.</span></li><li><b>Decision guidance</b> <span>rather than dictating everything, senior engineers should provide guidance and boundaries, letting teams make tactical decisions inside them.</span></li></ul>
-    </main>
-  </body>
+</head>
+<body>
+<div class="wrap">
+<p class="backlink">&larr; <a href="../index.html">Fundamentals of Software Architecture</a></p>
+<h1>Architecture Decisions</h1>
+<span class="source">Chapter 19</span>
+<h2>What makes a decision architecturally significant</h2>
+<p>A decision is <strong>architecturally significant</strong> when it is <u>hard to change</u>, <u>structurally important</u>, or <u>expensive to reverse</u>. Everything else can safely be left to developers.</p>
+<h2>Anti-patterns</h2>
+<p>How architecture decisions go wrong in practice:</p>
+<ul>
+<li><strong>Covering your assets</strong>: never committing, endlessly asking for more information, until someone else decides by default.</li>
+<li><strong>Groundhog Day</strong>: the same decision relitigated over and over because it was never captured anywhere.</li>
+<li><strong>Email-driven architecture</strong>: decisions live in inboxes and are lost with them.</li>
+</ul>
+<h2>Architectural Decision Records</h2>
+<p>The remedy is the <strong>ADR</strong>, a short structured document, one per decision:</p>
+<ul>
+<li><strong>Title</strong> and status: proposed, accepted, superseded.</li>
+<li><strong>Context</strong>: the forces at play when deciding.</li>
+<li><strong>Decision</strong>: what was chosen, and why it is the <strong>least-worst</strong> option.</li>
+<li><strong>Consequences</strong>: what becomes easier, and what becomes harder.</li>
+</ul>
+<p>ADRs are stored <u>in version control, next to the code</u>, so they travel with the system. They work best as a communication tool: <u>presenting standards with reasoning rather than dictating them</u>.</p>
+<p>See also <a href="../concepts/architecture-decisions.html">architecture decisions (concept)</a>.</p>
+</div>
+</body>
 </html>
