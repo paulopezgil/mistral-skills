@@ -1,6 +1,6 @@
 # Paired Learning
 
-A skill for learning together: a human and an AI agent work through the same material in parallel, so that at the end both know the same thing. The human follows a structured curriculum; the agent accumulates a reusable skill. Each study session teaches the human, quizzes them, and distills the same knowledge into the skill.
+A skill for learning together: a human and an AI agent work through the same material in parallel, so that at the end both know the same thing. The human follows a structured learning path; the agent accumulates a reusable skill. Each study session teaches the human, quizzes them, and distills the same knowledge into the skill.
 
 ## What problem it solves
 
@@ -50,7 +50,7 @@ The skill follows the open Agent Skills standard: a minimal SKILL.md router plus
 ## The workflow
 
 0. **Find material** (if none provided): the agent researches current, industry-standard sources for the goal and presents a ranked shortlist.
-1. **Intake**: the material is outlined (following its own structure), the **Level 1 overview card** is generated (always, at first presentation), the **Level 2 chapter cards** are generated, a skill skeleton is proposed (mapped to the Agent Skills standard), and a curriculum is proposed (units with testable outcomes, sequenced for humans). All cards are rendered and the **knowledge base index** is rebuilt from the pipeline scripts. The user approves all of it.
+1. **Intake**: the material is outlined (following its own structure), the **Level 1 overview card** is generated (always, at first presentation), the **Level 2 chapter cards** are generated, a skill skeleton is proposed (mapped to the Agent Skills standard), and a **learning path** is proposed (units with testable outcomes, sequenced for humans). All cards are rendered and the **knowledge base index** is rebuilt from the pipeline scripts. The user approves all of it.
 2. **Session loop**, one unit per session: resume, teach, quiz, distill, sync, with **Level 3 interiorize-and-apply cards** generated on demand. Every quiz miss becomes a flashcard; every session updates the concept map, the reference files, and the progress file, and re-renders the cards and index.
 3. **Storage**: the user decides where the skill and the knowledge base live (GitHub, Drive, local, harness-native); if unspecified, the agent uses the most obvious default for each. The skill installs through the harness's skill mechanism (a default, not an obligation); learning materials are canonical Markdown, with HTML as generated views.
 
@@ -60,7 +60,7 @@ The skill grows as you learn: after the first units it already activates on real
 
 ```
 paired-learning/
-├── SKILL.md                       # Orchestrator: principles, workflow (incl. curriculum), reference index
+├── SKILL.md                       # Orchestrator: principles, workflow, reference index
 ├── README.md                      # This document
 ├── scripts/
 │   ├── build-cards.py             # Markdown sources → Level 1/2/3 HTML cards
@@ -68,6 +68,7 @@ paired-learning/
 └── references/
     ├── human-outlining.md         # The core convention: human-facing outlining and formatting
     ├── human-deliverables.md      # The human deliverables: three card levels, index, generation pipeline
+    ├── learning-path.md           # The learning path: units, outcomes, sequencing, validation
     ├── skill-creation.md          # Source outline to skill skeleton + Agent Skills standard mapping
-    └── artifacts.md                # Artifacts: three layers, canonical formats, storage policy
+    └── artifacts.md               # Artifacts: three layers, canonical formats, storage policy
 ```
