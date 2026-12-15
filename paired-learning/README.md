@@ -67,9 +67,7 @@ paired-learning/
 │   └── build-index.py             # Scans learning/ → knowledge base index.html
 └── references/
     ├── human-outlining.md         # The core convention: human-facing outlining and formatting
-    ├── level-1.md                 # The overview card (1-page HTML, all topics)
-    ├── level-2.md                 # Chapter cards (one HTML card per chapter)
-    ├── level-3.md                 # Interiorize-and-apply cards (per concept, on demand)
+    ├── knowledge-cards.md         # The three depth levels: overview, chapter, interiorize-and-apply cards
     ├── index-and-scripts.md       # The knowledge base index and the generation pipeline
     ├── skill-creation.md          # Source outline to skill skeleton + Agent Skills standard mapping
     ├── curriculum.md              # Building the learning curriculum
