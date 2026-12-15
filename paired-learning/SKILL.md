@@ -28,14 +28,9 @@ If the user has no material yet, research and recommend learning sources suited 
 2. **Generate the Level 1 overview card**: a 1-page HTML listing all topics, the first deliverable, always created when the material is first presented or uploaded. See [references/human-deliverables.md](references/human-deliverables.md).
 3. **Generate the Level 2 chapter cards**: one HTML card per chapter, comprehensive yet brief. See [references/human-deliverables.md](references/human-deliverables.md).
 4. **Propose the skill skeleton**: convert the outline into an agent-focused structure, mapped to the Agent Skills standard. See [references/skill-creation.md](references/skill-creation.md).
-5. **Propose the curriculum**: the ordered plan of the human journey. One entry per unit (typically a chapter or concept group), each with:
-   - **Learning outcomes**: explicit and testable, phrased as "after this unit, you can ...". Outcomes, not topics, define the unit.
-   - **Source units covered** and the agent-layer reference file(s) the unit feeds (or curriculum-only, for soft skills and career content).
-   - **Sequencing for humans**, not for the source or the skill: difficulty gradient (prerequisites before advanced), motivation before detail (why the concept matters before its mechanics), explicit prerequisite units. Merge or split source units where it helps pacing; a unit that cannot be taught and quizzed in one session is too big. Mark optional units.
-   - **Validation**: every source unit appears in exactly one unit or is explicitly optional/skipped with a reason; every outcome is testable by a quiz question; the order respects prerequisites.
-   - Record as `learning/curriculum.md`: a table of units in order (name, outcomes, source units, layer mapping, deliverables) plus a status column (todo / in progress / done).
+5. **Propose the learning path**: the ordered plan of the human journey (units, testable outcomes, sequencing, validation). See [references/learning-path.md](references/learning-path.md).
 6. **Render and index**: generate all HTML cards and rebuild the knowledge base index with the pipeline in [references/human-deliverables.md](references/human-deliverables.md).
-7. The user approves or edits the outline, cards, skeleton, and curriculum before any session starts. Restructuring is cheap now, expensive at unit 15.
+7. The user approves or edits the outline, cards, skeleton, and learning path before any session starts. Restructuring is cheap now, expensive at unit 15.
 
 ### Step 2: Session loop (one unit per session)
 
@@ -65,5 +60,6 @@ Per the storage policy in [references/artifacts.md](references/artifacts.md).
 |---|---|---|
 | [references/human-outlining.md](references/human-outlining.md) | The human-facing convention: structure, completeness, formatting rules. The core reference for all human-facing material | Writing any human-facing summary, outline, or card |
 | [references/human-deliverables.md](references/human-deliverables.md) | The human deliverables: three card levels, the general index, and the Markdown-to-HTML generation pipeline | Material first presented or uploaded; generating any card; after changing any Markdown source |
+| [references/learning-path.md](references/learning-path.md) | The learning path: units, testable outcomes, sequencing, validation | Intake, before proposing the learning path |
 | [references/skill-creation.md](references/skill-creation.md) | Source outline to skill skeleton, with the mapping to the Agent Skills standard | Intake, before proposing the skeleton; any skill edit |
 | [references/artifacts.md](references/artifacts.md) | Artifacts: the three layers, canonical formats, and the storage policy | Writing any session artifact; any artifact write |
