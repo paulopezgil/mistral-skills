@@ -8,7 +8,6 @@
 :root { font-family: Inter, system-ui, sans-serif; color: #111827; background: #f8fafc; }
 body { margin: 0; }
 main { max-width: 720px; margin: 0 auto; padding: 28px 18px 60px; }
-.tag { display: inline-block; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: #6b7280; border: 1px solid #e5e7eb; border-radius: 999px; padding: 2px 10px; margin-bottom: 14px; }
 h1 { font-size: 1.2rem; margin: 0 0 14px; }
 .core { font-size: 1.02rem; font-weight: 600; background: #eff6ff; border-left: 3px solid #2563eb; padding: 12px 16px; border-radius: 0 10px 10px 0; line-height: 1.5; }
 h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: #6b7280; margin: 26px 0 10px; }
@@ -16,11 +15,12 @@ h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color:
 .apply { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px 18px; font-size: .93rem; line-height: 1.55; }
 .apply ol { margin: 8px 0 0; padding-left: 20px; }
 .apply li { margin: 6px 0; }
-.backlink { display: block; color: #2563eb; font-size: .8rem; text-decoration: none; margin-bottom: 18px; }</style>
+.backlink { display: block; color: #2563eb; font-size: .8rem; text-decoration: none; margin-bottom: 18px; }
+</style>
   </head>
   <body>
     <main>
-      <a class="backlink" href="../level-1.html">← Level 1 · overview</a><span class="tag">Level 3 · interiorize and apply</span><h1>Architecture decisions</h1><div class="core">Interiorize: An architecture decision is a rule that constrains how the system is built, and a decision that is not written down with its trade-offs is a rumor, not an architecture.</div><h2>Worked example</h2><div class="example">&quot;Only the business and services layers may access the database&quot; is a classic decision: it protects the database from ad-hoc queries, keeps persistence logic in one place, and makes it possible to swap the database technology without a system-wide hunt. The negative consequences are recorded too: direct access from other layers would be faster for some one-off reports, and that speed is what you consciously gave up. When the decision is challenged two years later, the ADR answers why it exists, instead of the team guessing or silently violating it.</div><h2>Apply it to your project</h2><div class="apply">Take your current project and write its first two ADRs:<ol><li>Which rule, if followed by everyone, would prevent the most future pain? (Candidates: who may touch the database, where business logic lives, how third-party APIs are wrapped.)</li><li>Which decision is your team currently repeating in every conversation because nobody wrote it down?</li><li>Write it as context, decision, consequences (including the negative ones), and store it with the code.</li></ol></div>
+      <a class="backlink" href="../level-1.html">← Fundamentals of Software Architecture</a><h1>Architecture decisions</h1><div class="core">Interiorize: An architecture decision is a rule that constrains how the system is built, and a decision that is not written down with its trade-offs is a rumor, not an architecture.</div><h2>Worked example</h2><div class="example">&quot;Only the business and services layers may access the database&quot; is a classic decision: it protects the database from ad-hoc queries, keeps persistence logic in one place, and makes it possible to swap the database technology without a system-wide hunt. The negative consequences are recorded too: direct access from other layers would be faster for some one-off reports, and that speed is what you consciously gave up. When the decision is challenged two years later, the ADR answers why it exists, instead of the team guessing or silently violating it.</div><h2>Apply it to your project</h2><div class="apply">Take your current project and write its first two ADRs:<ol><li>Which rule, if followed by everyone, would prevent the most future pain? (Candidates: who may touch the database, where business logic lives, how third-party APIs are wrapped.)</li><li>Which decision is your team currently repeating in every conversation because nobody wrote it down?</li><li>Write it as context, decision, consequences (including the negative ones), and store it with the code.</li></ol></div>
     </main>
   </body>
 </html>
