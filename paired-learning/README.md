@@ -25,12 +25,12 @@ When a book has an index, a course has modules, or a deck has sections, that cla
 
 ### The depth ladder: the Pareto rule for learning
 
-A large source cannot be absorbed linearly by anyone, human or agent. But knowledge follows the Pareto rule: a small fraction of the source material yields most of the results. Paired Learning delivers the source as three levels of HTML cards, each comprehensive yet brief, each a generated view of the same Markdown sources:
+A large source cannot be absorbed linearly by anyone, human or agent. But knowledge follows the Pareto rule: a small fraction of the source material yields most of the results. Paired Learning delivers the source as generated HTML, each piece comprehensive yet brief, each a generated view of the same Markdown sources:
 
-- **Level 1, the overview card (the ~10% of the source that yields ~40% of the results).** A single 1-page HTML listing all topics of the material, one line each with its core contribution, grouped following the source's own structure. Always generated when the material is first presented or uploaded. After one minute the user knows what exists and where to look later: the territory is mapped.
-- **Level 2, the chapter cards (→ ~50%).** One HTML card per chapter: a short opening paragraph on what the chapter contributes, subheadings mirroring the chapter's own sections, one bullet per unit with a one-line description. Reading them, the user is informed about the concepts and knows when each is broadly applied.
-- **Level 3, the interiorize-and-apply cards (→ ~80%, on demand).** One card per concept: the core idea in one sentence, one worked example from the source, and an apply-it prompt connecting the concept to the user's own current project. This is the bridge from informed to interiorized, and from study to real work.
-- **Beyond Level 3, diminishing marginal returns.** Further depth comes from the session loop (teaching, quizzing, applying), not from more summary material. The user decides where to stop.
+- **The material index (the ~10% of the source that yields ~40% of the results).** Titled with the material's own name: the comprehensive overview on one page, every topic briefly explained in an expandable mini-card, grouped following the source's own structure. Always generated when the material is first presented or uploaded. As chapter and concept artifacts are generated, the index links each topic to its material. The depth levels are internal vocabulary for the agent and never appear in the HTML.
+- **Chapter cards (→ ~50%).** One HTML card per chapter: a short opening paragraph on what the chapter contributes, subheadings mirroring the chapter's own sections, one bullet per unit with a one-line description. Reading them, the user is informed about the concepts and knows when each is broadly applied.
+- **Interiorize-and-apply cards (→ ~80%, on demand).** One card per concept: the core idea in one sentence, one worked example from the source, and an apply-it prompt connecting the concept to the user's own current project. This is the bridge from informed to interiorized, and from study to real work.
+- **Beyond, diminishing marginal returns.** Further depth comes from the session loop (teaching, quizzing, applying), not from more summary material. The user decides where to stop.
 
 The numbers are a heuristic, not a measurement. What matters is the shape: each level puts the highest-return knowledge first and makes the next level opt-in.
 
@@ -45,13 +45,13 @@ A merged document would fail both audiences at once, and you could not tell whos
 
 ### Progressive disclosure, twice
 
-The skill follows the open Agent Skills standard: a minimal SKILL.md router plus concept-scoped reference files loaded only when needed. This mirrors how humans study too: an overview first, detail on demand. One knowledge graph, two progressive-disclosure interfaces: the three card levels are the human's ladder (overview → chapter → concept), the reference files are the agent's.
+The skill follows the open Agent Skills standard: a minimal SKILL.md router plus concept-scoped reference files loaded only when needed. This mirrors how humans study too: an overview first, detail on demand. One knowledge graph, two progressive-disclosure interfaces: the card ladder is the human's (overview → chapter → concept), the reference files are the agent's.
 
 ## The workflow
 
 0. **Find material** (if none provided): the agent researches current, industry-standard sources for the goal and presents a ranked shortlist.
-1. **Intake**: the material is outlined (following its own structure), the **Level 1 overview card** is generated (always, at first presentation), the **Level 2 chapter cards** are generated, a skill skeleton is proposed (mapped to the Agent Skills standard), and a **learning path** is proposed (units with testable outcomes, sequenced for humans). All cards are rendered and the **knowledge base index** is rebuilt from the pipeline scripts. The user approves all of it.
-2. **Session loop**, one unit per session: resume, teach, quiz, distill, sync, with **Level 3 interiorize-and-apply cards** generated on demand. Every quiz miss becomes a flashcard; every session updates the concept map, the reference files, and the progress file, and re-renders the cards and index.
+1. **Intake**: the material is outlined (following its own structure), the **material index** is generated (always, at first presentation), the **chapter cards** are generated, a skill skeleton is proposed (mapped to the Agent Skills standard), and a learning path is proposed (units with testable outcomes, sequenced for humans). The pipeline script renders everything, the index last so topics link to their artifacts. The user approves all of it.
+2. **Session loop**, one unit per session: resume, teach, quiz, distill, sync, with **interiorize-and-apply cards** generated on demand. The sync step generates the unit's artifacts, updates the agent reference with anything the first skill-creation step missed, and re-renders so the index links the finished topic. Every quiz miss becomes a flashcard; every session updates the concept map, the reference files, and the progress file.
 3. **Storage**: the user decides where the skill and the knowledge base live (GitHub, Drive, local, harness-native); if unspecified, the agent uses the most obvious default for each. The skill installs through the harness's skill mechanism (a default, not an obligation); learning materials are canonical Markdown, with HTML as generated views.
 
 The skill grows as you learn: after the first units it already activates on real questions, and by the last unit you and your agent have genuinely covered the same ground.
@@ -63,11 +63,12 @@ paired-learning/
 ├── SKILL.md                       # Orchestrator: principles, workflow, reference index
 ├── README.md                      # This document
 ├── scripts/
-│   ├── build-cards.py             # Markdown sources → Level 1/2/3 HTML cards
-│   └── build-index.py             # Scans learning/ → knowledge base index.html
+│   └── build-cards.py             # Markdown sources → material index, chapter and concept cards
+├── examples/
+│   └── software-architecture/     # Example cards for Fundamentals of Software Architecture
 └── references/
     ├── human-outlining.md         # The core convention: human-facing outlining and formatting
-    ├── human-deliverables.md      # The human deliverables: three card levels, index, generation pipeline
+    ├── human-deliverables.md      # The material index, chapter cards, concept cards, generation pipeline
     ├── learning-path.md           # The learning path: units, outcomes, sequencing, validation
     ├── skill-creation.md          # Source outline to skill skeleton + Agent Skills standard mapping
     └── artifacts.md               # Artifacts: three layers, canonical formats, storage policy
