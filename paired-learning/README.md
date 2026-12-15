@@ -2,6 +2,14 @@
 
 A skill for studying a book, course, or other learning material jointly: you study via skimmable HTML cards generated from a Markdown wiki, while the agent encodes durable knowledge into a new, reusable skill. Two learners, one graph, never merged.
 
+## Two learners, one graph
+
+The human and the agent learn differently, so they are fed differently, but both are building an understanding of the same underlying concept graph.
+
+- **The agent** takes in information in one pass, has no attention limit, and never tires. Its risk is not overload but dilution: burying the needed fact in noise. The right delivery mechanism is **progressive disclosure**, the Agent Skills pattern: a thin SKILL.md router that always loads, references that load only when the task touches them, details that stay on disk until needed. The agent layer is deliberately small, holding only what training cannot infer.
+- **The human** learns over time, has a small attention budget, and forgets. Skimming comes before reading; reading before recall. The right delivery mechanism is **layered, expandable artifacts**: the material index with one-line topic skeletons, expandable mini-cards, full chapter cards only where you want depth. Bold keywords and underlined phrases make each layer skim-readable in seconds.
+- **What they share** is the graph underneath: the same source structure, the same concepts, the same cross-links. That shared graph is the convergence point: the human's wiki and the agent's skill encode the same map in two formats, so studying deepens both, and neither layer ever becomes a stale copy of the other.
+
 ## Problems it solves
 
 - **Summaries that lose the book.** Generic chapter-by-chapter recaps re-bucket material into arbitrary categories and throw away the authors' integrated structure. Paired Learning preserves the source's own index: same parts, same chapters, same order.
