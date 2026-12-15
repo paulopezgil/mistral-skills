@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamentals of Software Architecture</title>
+<style>
+:root { font-family: Inter, system-ui, -apple-system, sans-serif; color: #16202c; background: #f6f7f9; }
+body { margin: 0; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+.byline { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+.overview { background: #eef2f7; border-radius: 12px; padding: 18px 20px; font-size: 15px; line-height: 1.65; margin-bottom: 12px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.meta span { background: #e2e8f0; color: #334155; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
+h2.part { font-size: 18px; margin: 34px 0 12px; color: #334155; }
+.topic { border: 1px solid #dbe2ea; border-radius: 10px; margin-bottom: 8px; background: #fff; overflow: hidden; }
+.topic.open { border-color: #94a3b8; }
+.topic-head { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px; cursor: pointer; user-select: none; }
+.topic-head:hover { background: #f1f5f9; }
+.num { color: #94a3b8; font-size: 13px; font-variant-numeric: tabular-nums; min-width: 26px; }
+.title { font-size: 15px; font-weight: 600; }
+a.title { color: #1d4ed8; text-decoration: none; }
+a.title:hover { text-decoration: underline; }
+.caret { margin-left: auto; color: #94a3b8; font-size: 12px; }
+.body { display: none; padding: 2px 16px 14px 52px; font-size: 14px; line-height: 1.7; color: #3b4754; }
+.topic.open .body { display: block; }
+.hint { font-size: 13px; color: #64748b; background: #eef2f7; border-radius: 10px; padding: 10px 14px; margin-top: 40px; }
+strong { font-weight: 600; }
+u { text-decoration-thickness: 2px; text-decoration-color: #d4a72c; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Fundamentals of Software Architecture</h1>
+<div class="byline">Mark Richards &amp; Neal Ford · O&#x27;Reilly, 2020 · 24 chapters in 3 parts</div>
+</header>
+<div class="overview">
+<p>The book teaches how to <u>think, decide, and communicate as a software architect</u>: not how to draw diagrams, but how to make the <u>trade-offs that shape a system</u>. It builds from foundations (what architecture is, how to reason about it) through the major <strong>architecture styles</strong> (layered, microkernel, event-driven, microservices and more, with honest ratings of what each costs you) to the techniques professionals use daily: <strong>decision records</strong>, <strong>risk analysis</strong>, and <strong>diagramming</strong>, plus the soft skills of leading teams and negotiating. The 24 chapters keep a running pair of <strong>case studies</strong> (a sandwich shop and an auction site) so each concept lands in practice, and every style chapter ends with the same <strong>characteristics grid</strong> so styles can be compared on equal footing.</p>
+</div>
+<div class="meta"><span>Part I · Foundations (ch 1-8)</span><span>Part II · Architecture Styles (ch 9-18)</span><span>Part III · Techniques and Soft Skills (ch 19-24)</span></div>
+<h2 class="part">Part I · Foundations (ch 1-8)</h2>
+<div class="topic">
+<div class="topic-head"><span class="num">1</span><a class="title" href="chapters/ch01-introduction.html">Introduction</a><span class="caret">▸</span></div>
+<div class="body">Defines software architecture as <u>the set of things that are hard to change later</u>, plus the decisions that shape them. Sets out the <strong>eight expectations of an architect</strong>, from making and enforcing decisions to navigating <strong>company politics</strong>. Introduces the book&#x27;s two running <strong>case studies</strong> (Silicon Sandwiches and Going, Going, Gone) and the <strong>Laws of Software Architecture</strong> that frame the whole book.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">2</span><span class="title">Architectural Thinking</span><span class="caret">▸</span></div>
+<div class="body">Draws the line between <u>architecture (strategic, hard to reverse)</u> and <u>design (tactical, code-level)</u>. Argues architects need broad <strong>technical breadth</strong> rather than deep expertise in one stack, and shows how to keep a personal radar of what to learn next. Closes with the book&#x27;s central theme: <u>every architecture decision is a trade-off</u>, and analyzing trade-offs is the architect&#x27;s core skill.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">3</span><span class="title">Modularity</span><span class="caret">▸</span></div>
+<div class="body">Covers modularity, the practice of <u>splitting a system into parts with clear boundaries</u>. Explains how to measure it: <strong>cohesion</strong> (how much a module&#x27;s pieces belong together), <strong>coupling</strong> (how much modules depend on each other), and <strong>connascence</strong> (fancier dependency types such as two pieces of code that must change together). Shows how these measurements lead to <strong>components</strong>, the building blocks used for the rest of the book.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">4</span><span class="title">Architecture Characteristics Defined</span><span class="caret">▸</span></div>
+<div class="body">Defines architecture characteristics: the <u>&quot;-ilities&quot; a system must satisfy beyond functionality</u>, like scalability, availability, or agility. Sorts them into three buckets: <strong>operational</strong> (performance, elasticity), <strong>structural</strong> (maintainability, testability) and <strong>cross-cutting</strong> (security, feasibility). Key insight: <u>you cannot maximize them all at once</u>, so architecture is about picking the least-worst trade-off.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">5</span><span class="title">Identifying Architectural Characteristics</span><span class="caret">▸</span></div>
+<div class="body">Practical methods for <u>finding which characteristics actually matter</u> in a given project. Shows how to extract them from <strong>domain concerns</strong> (what the business cares about, like ticket scalping at an auction) and from <strong>explicit requirements</strong> (like &quot;the checkout must handle 10,000 concurrent users&quot;), and warns about the <strong>implicit ones</strong> hiding in assumptions. Uses the Silicon Sandwiches case study to run the whole extraction process.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">6</span><span class="title">Measuring and Governing Architecture Characteristics</span><span class="caret">▸</span></div>
+<div class="body">A characteristic you cannot measure is just a wish. This chapter shows how to turn vague goals into <strong>concrete metrics</strong> across three dimensions: operational (response time, throughput), structural (code coupling metrics) and process (time to deploy). Introduces <strong>fitness functions</strong>, objective checks that let architects govern systems continuously, for example a build check that fails if performance regresses.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">7</span><span class="title">Scope of Architecture Characteristics</span><span class="caret">▸</span></div>
+<div class="body">Answers a subtle question: <u>how far does a characteristic apply?</u> Introduces the <strong>architectural quantum</strong>, the smallest part of a system that can run independently with everything it needs. High coupling shrinks the <u>scope of what you can change safely</u>; understanding quantum size explains why some changes are cheap in one architecture and expensive in another.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">8</span><span class="title">Component-Based Thinking</span><span class="caret">▸</span></div>
+<div class="body">Components are the architect&#x27;s unit of design: <u>named modules with clear responsibilities</u> that hide their implementation. The chapter walks the full <strong>identification flow</strong>: sketch first components from the domain, assign requirements to them, analyze their roles, then restructure based on the architecture characteristics discovered in earlier chapters. Closes by connecting <strong>component granularity</strong> (how big a component should be) back to the monolith-versus-distributed question.</div>
+</div>
+<h2 class="part">Part II · Architecture Styles (ch 9-18)</h2>
+<div class="topic">
+<div class="topic-head"><span class="num">9</span><span class="title">Foundations</span><span class="caret">▸</span></div>
+<div class="body">Groundwork for comparing styles. Reviews fundamental patterns, from the deliberately messy <strong>Big Ball of Mud</strong> to client/server, and sets up the book&#x27;s big divide: <u>monolithic (one deployable unit) versus distributed (multiple networked units)</u>. Lists the <u>eight classic fallacies of distributed computing</u> (the network is reliable, latency is zero, bandwidth is infinite, and so on), the traps that make distributed styles powerful but costly.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">10</span><a class="title" href="chapters/ch10-layered.html">Layered Architecture Style</a><span class="caret">▸</span></div>
+<div class="body">The most common style: code organized into <strong>horizontal layers</strong> (presentation, business, persistence, database) where each layer only talks to its neighbor. <strong>Layers of isolation</strong> let you swap a layer&#x27;s internals without touching the rest. Great for separation of concerns and testability, but everything ships as one unit and the style can degrade into an <strong>unmanaged architecture</strong> if layer rules slip.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">11</span><span class="title">Pipeline Architecture Style</span><span class="caret">▸</span></div>
+<div class="body">Data flows through a <u>sequence of transformations</u>, like Unix commands chained with pipes: each <strong>filter</strong> does one thing to the stream and passes it on. Simple, easy to understand, and good for straightforward one-way processing. Weaknesses: it has no shared state, does not react to events, and changes to the flow require rewiring the pipeline.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">12</span><span class="title">Microkernel Architecture Style</span><span class="caret">▸</span></div>
+<div class="body">A small stable <strong>core system plus plug-ins</strong> that extend it, the pattern behind browsers, IDEs, and tools like Jira. The core stays minimal and never changes for a specific use case; all variation lives in <strong>plug-ins</strong> registered in a <strong>registry</strong>. Delivers excellent extensibility and isolation of features, at the price of <u>contract design and versioning complexity</u>.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">13</span><span class="title">Service-Based Architecture Style</span><span class="caret">▸</span></div>
+<div class="body">The pragmatic middle ground: a handful of <strong>domain-partitioned services</strong> (for example orders, customers, shipping), each with its own database, behind a single user interface. Often a sensible <u>first step toward microservices</u> without the full operational burden. Flexibility lives in the topology variants and in <u>how you split the database</u>, the chapter&#x27;s most consequential design decision.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">14</span><span class="title">Event-Driven Architecture Style</span><span class="caret">▸</span></div>
+<div class="body">Systems communicate by <u>sending events instead of calling each other</u>, which decouples senders from receivers and buys <strong>elasticity</strong> and <strong>adaptability</strong>. Two topologies: <strong>broker</strong> (events flow directly through a message broker, maximal decoupling) and <strong>mediator</strong> (a coordinator choreographs the flow, more control, more coupling). The chapter is honest about the price: asynchronous systems are <u>harder to debug</u>, need explicit error handling and data-loss prevention.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">15</span><span class="title">Space-Based Architecture Style</span><span class="caret">▸</span></div>
+<div class="body">Solves <u>extreme elasticity</u> (concert ticket sales, auctions) where a database becomes the bottleneck. All data lives <u>in memory</u>, replicated across <u>processing units that share nothing</u> and can scale up or down freely, with <strong>virtualized middleware</strong> keeping them in sync. Trades database durability for <u>near-linear scalability</u>, using <strong>write-behind</strong> mechanisms to persist data when the storm passes.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">16</span><span class="title">Orchestration-Driven Service-Oriented Architecture</span><span class="caret">▸</span></div>
+<div class="body">The historical chapter: <strong>classic SOA</strong> as promoted by vendors, with a strict <u>taxonomy of business, enterprise, application and infrastructure services</u> wired by an <strong>orchestration engine</strong>. Its aim was <strong>reuse</strong>, but the lesson is that over-coupled &quot;reusable&quot; services <u>strangle agility</u>. Essential to understand why modern styles, especially microservices, chose the opposite trade-offs.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">17</span><span class="title">Microservices Architecture</span><span class="caret">▸</span></div>
+<div class="body">Many small, <strong>independently deployable services</strong>, each owning one <strong>bounded context</strong> (<u>a business capability plus its own data</u>). Covers the real machinery: <strong>granularity</strong> decisions, <strong>data isolation</strong>, an API layer, inter-service communication, and managing transactions across services with <strong>sagas</strong> (<u>sequences of local updates with compensating actions</u>). Maximum agility and deployment independence, paid for in operational complexity.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">18</span><span class="title">Choosing the Appropriate Architecture Style</span><span class="caret">▸</span></div>
+<div class="body">Ties Part II together with decision criteria <u>driven by architecture characteristics</u>, not by fashion. Runs the case studies to a conclusion: Silicon Sandwiches ends up as a <strong>modular monolith</strong>, Going, Going, Gone as a <u>distributed set of services</u>. The point: the right answer depends on <u>which characteristics you need most</u>, and the same book legitimately recommends opposite styles.</div>
+</div>
+<h2 class="part">Part III · Techniques and Soft Skills (ch 19-24)</h2>
+<div class="topic">
+<div class="topic-head"><span class="num">19</span><a class="title" href="chapters/ch19-architecture-decisions.html">Architecture Decisions</a><span class="caret">▸</span></div>
+<div class="body">Why decisions get made badly: the <strong>covering-your-assets</strong> anti-pattern (never committing), <strong>Groundhog Day</strong> (relitigating the same decision) and <strong>email-driven architecture</strong> (decisions lost in inboxes). The remedy is the <strong>Architectural Decision Record</strong>, a short structured document capturing a decision&#x27;s context, options and consequences. The chapter shows ADR structure, storage, and how to use them to <u>communicate standards rather than dictate them</u>.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">20</span><span class="title">Analyzing Architecture Risk</span><span class="caret">▸</span></div>
+<div class="body">Architecture risk means <u>the chance that a part of the system can&#x27;t do what the business needs</u>, weighted by how much it matters. Tools: the <strong>risk matrix</strong> (likelihood versus impact) and <strong>risk storming</strong>, a workshop where architects and stakeholders mark the same diagram independently and compare, <u>exposing blind spots</u>. Also covers risk analysis within agile stories, with availability, elasticity and security as worked examples.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">21</span><span class="title">Diagramming and Presenting Architecture</span><span class="caret">▸</span></div>
+<div class="body">Diagrams are <u>communication, not documentation</u>. Compares <strong>UML</strong> (formal, heavyweight), <strong>C4</strong> (context, containers, components, code, layered views) and <strong>ArchiMate</strong>, and gives practical guidelines: <u>title every diagram, state its intent</u>, assume the reader wasn&#x27;t there. On presenting: build diagrams incrementally, and remember that your narration is <u>half the story</u>.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">22</span><span class="title">Making Teams Effective</span><span class="caret">▸</span></div>
+<div class="body">How architects work with teams <u>without becoming bottlenecks</u>. Contrasts the <strong>control freak</strong> architect (approves everything) and the <strong>armchair architect</strong> (dictates from a distance) with the <strong>effective architect</strong> who guides with <u>checklists instead of gatekeeping</u>. Includes ready-to-use checklists for code completion, unit and functional testing, and software release.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">23</span><span class="title">Negotiation and Leadership Skills</span><span class="caret">▸</span></div>
+<div class="body">Architects <u>negotiate constantly</u>: with business stakeholders over <strong>scope and priorities</strong>, with other architects over <strong>standards</strong>, and with developers over implementation. Frames architecture leadership with the <strong>4 C&#x27;s</strong> (context, contact, collaboration, credibility). The leader&#x27;s stance: <u>pragmatic yet visionary</u>, leading by example from inside the team.</div>
+</div>
+<div class="topic">
+<div class="topic-head"><span class="num">24</span><span class="title">Developing a Career Path</span><span class="caret">▸</span></div>
+<div class="body">The architect&#x27;s own growth: the <strong>20-minute rule</strong> (<u>a small daily habit of deliberate learning</u>) and building a <strong>personal radar</strong>, a personal map of what to adopt, trial, assess and hold, inspired by the ThoughtWorks Technology Radar. Practical advice on using social media and open source to <u>stay current on purpose</u> rather than by accident.</div>
+</div>
+<div class="hint">
+Chapters with a blue title have a dedicated study card generated and linked. Click any row to expand its summary.
+</div>
+</div>
+<script>
+document.querySelectorAll('.topic-head').forEach(function (h) {
+  h.addEventListener('click', function () {
+    h.parentElement.classList.toggle('open');
+    var c = h.querySelector('.caret');
+    c.textContent = h.parentElement.classList.contains('open') ? '\u25BE' : '\u25B8';
+  });
+});
+</script>
+</body>
+</html>
