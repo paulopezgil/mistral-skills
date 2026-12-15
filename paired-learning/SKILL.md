@@ -23,10 +23,10 @@ If the user has no material yet, research and recommend learning sources suited 
 
 ### Step 1: Intake (once per material)
 
-1. Inspect the material (for a book: table of contents and a skim of structure).
-2. Propose a **skill skeleton**: map chapters/topics to reference files grouped by concept, not one file per chapter. Chapters covering one concept merge into one file; light chapters may be curriculum-only.
-3. Propose the **curriculum**: units with explicit learning outcomes, ordered for human sequencing (difficulty gradient, motivation before detail).
-4. The user approves or edits the skeleton before any session starts. Restructuring is cheap now, expensive at unit 15.
+1. **Outline the material for the human**: present its contents in a human-readable way, brief but comprehensive, following the source's own structure. See [references/human-outlining.md](references/human-outlining.md).
+2. **Propose the skill skeleton**: convert the outline into an agent-focused structure grouped by concept, following the Agent Skills standard. See [references/skill-skeleton.md](references/skill-skeleton.md).
+3. **Propose the curriculum**: units with explicit learning outcomes, sequenced for human learning. See [references/curriculum.md](references/curriculum.md).
+4. The user approves or edits the outline, skeleton, and curriculum before any session starts. Restructuring is cheap now, expensive at unit 15.
 
 ### Step 2: Session loop (one unit per session)
 
@@ -47,3 +47,13 @@ Per the layer rules and formats: see [references/layers-and-formats.md](referenc
 ### Step 4: Store artifacts
 
 Per the storage policy: see [references/storage-policy.md](references/storage-policy.md).
+
+## Reference index
+
+| File | Contents | Read when |
+|---|---|---|
+| [references/human-outlining.md](references/human-outlining.md) | How to present contents to humans: structure, completeness, formatting rules | Outlining material in intake, or any human-facing summary |
+| [references/skill-skeleton.md](references/skill-skeleton.md) | Converting a source outline into an agent-focused skill skeleton | Intake, before proposing the skeleton |
+| [references/curriculum.md](references/curriculum.md) | Building the curriculum: units, learning outcomes, sequencing | Intake, before proposing the curriculum |
+| [references/layers-and-formats.md](references/layers-and-formats.md) | Agent vs human vs shared layer rules; source formats; HTML study pack | Writing any session artifact |
+| [references/storage-policy.md](references/storage-policy.md) | Where the skill and knowledge base live; defaults | Session start and any artifact write |
