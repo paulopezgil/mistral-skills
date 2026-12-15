@@ -29,7 +29,8 @@ If the user has no material yet, research and recommend learning sources suited 
 3. **Generate the Level 2 chapter cards**: one HTML card per chapter, comprehensive yet brief. See [references/level-2.md](references/level-2.md).
 4. **Propose the skill skeleton**: convert the outline into an agent-focused structure, mapped to the Agent Skills standard. See [references/skill-creation.md](references/skill-creation.md).
 5. **Propose the curriculum**: units with explicit learning outcomes, sequenced for human learning. See [references/curriculum.md](references/curriculum.md).
-6. The user approves or edits the outline, cards, skeleton, and curriculum before any session starts. Restructuring is cheap now, expensive at unit 15.
+6. **Render and index**: generate all HTML cards and rebuild the knowledge base index with the pipeline in [references/index-and-scripts.md](references/index-and-scripts.md).
+7. The user approves or edits the outline, cards, skeleton, and curriculum before any session starts. Restructuring is cheap now, expensive at unit 15.
 
 ### Step 2: Session loop (one unit per session)
 
@@ -37,7 +38,7 @@ If the user has no material yet, research and recommend learning sources suited 
 2. **Teach** (human layer): learning outcomes for the unit, narrative explanation with motivation, worked examples faithful to the source material.
 3. **Quiz**: active-recall questions on the outcomes. Every miss becomes a flashcard. Ask the user to reproduce concept-map relationships from memory.
 4. **Distill** (agent layer): write or update the reference file(s) for the unit per the approved skeleton: compressed, imperative, principles only, what the model could not infer alone.
-5. **Sync**: learning outcomes and the reference file must cover the same ground before closing. Update the concept map and glossary. Update the progress file and store all artifacts.
+5. **Sync**: learning outcomes and the reference file must cover the same ground before closing. Update the concept map and glossary. Update the progress file, re-run the card and index scripts, and store all artifacts.
 
 **Sync test**: if the human cannot reproduce the concept map's relationships, the human layer failed; if the agent misroutes or cannot answer from the reference file, the agent layer failed. With one merged document these are indistinguishable; this is why the layers stay separate.
 
@@ -61,6 +62,7 @@ Per the storage policy: see [references/storage-policy.md](references/storage-po
 | [references/level-1.md](references/level-1.md) | The overview card: 1-page HTML listing all topics | Material first presented or uploaded |
 | [references/level-2.md](references/level-2.md) | Chapter cards: one HTML card per chapter, comprehensive yet brief | Intake, after the outline |
 | [references/level-3.md](references/level-3.md) | Interiorize-and-apply cards per concept, on demand | During sessions, or on request |
+| [references/index-and-scripts.md](references/index-and-scripts.md) | The knowledge base index and the Markdown-to-HTML generation pipeline | Intake after the outline; after changing any Markdown source |
 | [references/skill-creation.md](references/skill-creation.md) | Source outline to skill skeleton, with the mapping to the Agent Skills standard | Intake, before proposing the skeleton; any skill edit |
 | [references/curriculum.md](references/curriculum.md) | Building the curriculum: units, learning outcomes, sequencing | Intake, before proposing the curriculum |
 | [references/layers-and-formats.md](references/layers-and-formats.md) | Agent vs human vs shared layer rules; source formats | Writing any session artifact |
