@@ -25,8 +25,8 @@ If the user has no material yet, research and recommend learning sources suited 
 ### Step 1: Intake (once per material)
 
 1. **Outline the material**: comprehensive yet brief, following the source's own structure. See [references/human-outlining.md](references/human-outlining.md).
-2. **Generate the Level 1 overview card**: a 1-page HTML listing all topics, the first deliverable, always created when the material is first presented or uploaded. See [references/level-1.md](references/level-1.md).
-3. **Generate the Level 2 chapter cards**: one HTML card per chapter, comprehensive yet brief. See [references/level-2.md](references/level-2.md).
+2. **Generate the Level 1 overview card**: a 1-page HTML listing all topics, the first deliverable, always created when the material is first presented or uploaded. See [references/knowledge-cards.md](references/knowledge-cards.md).
+3. **Generate the Level 2 chapter cards**: one HTML card per chapter, comprehensive yet brief. See [references/knowledge-cards.md](references/knowledge-cards.md).
 4. **Propose the skill skeleton**: convert the outline into an agent-focused structure, mapped to the Agent Skills standard. See [references/skill-creation.md](references/skill-creation.md).
 5. **Propose the curriculum**: units with explicit learning outcomes, sequenced for human learning. See [references/curriculum.md](references/curriculum.md).
 6. **Render and index**: generate all HTML cards and rebuild the knowledge base index with the pipeline in [references/index-and-scripts.md](references/index-and-scripts.md).
@@ -42,7 +42,7 @@ If the user has no material yet, research and recommend learning sources suited 
 
 **Sync test**: if the human cannot reproduce the concept map's relationships, the human layer failed; if the agent misroutes or cannot answer from the reference file, the agent layer failed. With one merged document these are indistinguishable; this is why the layers stay separate.
 
-**Level 3 on demand**: during teaching or on request, generate interiorize-and-apply cards for individual concepts. See [references/level-3.md](references/level-3.md).
+**Level 3 on demand**: during teaching or on request, generate interiorize-and-apply cards for individual concepts. See [references/knowledge-cards.md](references/knowledge-cards.md).
 
 Pacing: one session = one unit (chapter or concept group). Partial skills activate progressively: after early units the target skill already triggers on real questions, and grows as the human does.
 
@@ -59,9 +59,7 @@ Per the storage policy: see [references/storage-policy.md](references/storage-po
 | File | Contents | Read when |
 |---|---|---|
 | [references/human-outlining.md](references/human-outlining.md) | The human-facing convention: structure, completeness, formatting rules. The core reference for all human-facing material | Writing any human-facing summary, outline, or card |
-| [references/level-1.md](references/level-1.md) | The overview card: 1-page HTML listing all topics | Material first presented or uploaded |
-| [references/level-2.md](references/level-2.md) | Chapter cards: one HTML card per chapter, comprehensive yet brief | Intake, after the outline |
-| [references/level-3.md](references/level-3.md) | Interiorize-and-apply cards per concept, on demand | During sessions, or on request |
+| [references/knowledge-cards.md](references/knowledge-cards.md) | The three depth levels: Level 1 overview card, Level 2 chapter cards, Level 3 interiorize-and-apply cards | Material first presented or uploaded; generating any card |
 | [references/index-and-scripts.md](references/index-and-scripts.md) | The knowledge base index and the Markdown-to-HTML generation pipeline | Intake after the outline; after changing any Markdown source |
 | [references/skill-creation.md](references/skill-creation.md) | Source outline to skill skeleton, with the mapping to the Agent Skills standard | Intake, before proposing the skeleton; any skill edit |
 | [references/curriculum.md](references/curriculum.md) | Building the curriculum: units, learning outcomes, sequencing | Intake, before proposing the curriculum |
