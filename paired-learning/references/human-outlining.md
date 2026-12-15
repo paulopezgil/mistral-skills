@@ -1,21 +1,30 @@
-# Human-facing outlines
+# Human Outlining Convention
 
-How to present the contents of a material (book, course, paper, slide deck, codebase) so a human understands it quickly. Generic: reusable for any source, not tied to one content summary.
+Writing rules for all human-facing text: wiki cards, material index entries, summaries. The goal is text a human can absorb in one pass: comprehensive, compressed, skimmable.
 
 ## Structure
 
-1. **Short opening paragraph** (2-3 sentences): what the material is, who it is for, and what the reader will be able to do after working through it.
-2. **Subheadings mirroring the source's own structure**: parts, chapters, sections, slide decks' sections, a paper's organization. Do not invent a new taxonomy at this stage.
-3. **Bulleted lists under each subheading**: one bullet per unit of content. Each bullet names the item and gives a short description (one sentence) of what it covers.
+- Open with a short paragraph that says what the section is and why it matters.
+- Use subheadings for distinct ideas; keep them in the source's own order.
+- Prefer bulleted one-line descriptions for lists of parallel items.
+- Compression, never omission: 2-4 sentences per topic are fine. Cut words, not content.
 
-## Constraints
+## Skimmability markup
 
-- **Brief but comprehensive.** Every chapter, section, and slide unit must appear; nothing is silently dropped or folded into "miscellaneous". Compression comes from shorter descriptions, never from omission.
-- **Follow the source's own presentation and order.** The book's index, the deck's sections, the paper's structure. The source's classification encodes how humans who made it organized the knowledge; that mapping is part of the value the user will integrate, so preserve it rather than re-bucketing it.
-- **Write human-centric**: for reading, not for routing. Plain language, concrete, no jargon unless the source uses it.
+Every paragraph longer than a couple of lines carries markup that forms a readable skeleton:
 
-## Formatting: avoid
+- **Bold** for keywords and key terms only: one to three words, nouns the reader should retain. Never bold whole sentences or filler.
+- <u>Underline</u> for phrases or short passages worth picking out: claims, rules, definitions, the one thing to remember. Underlines are rare: a few per card at most.
+- A skim of just the bold and underlined text should reconstruct the paragraph's meaning. If it does not, the markup is wrong, not the reader.
+- Do not nest markup (no bold inside underlines). Do not markup headings.
 
-- **Verbosity where the reader can infer.** Cut every sentence that does not add information.
-- **AI slop**: em dashes (use commas, colons, parentheses, or a new sentence instead), filler verbs (`delve`, `navigate`, `unveil`, `tapestry`, `seamless`), hedging openers (`It's worth noting that...`), bolded phrases everywhere, concluding summaries that restate the list.
-- Long sentences. Prefer short ones; prefer concrete nouns and plain verbs.
+## Terminology
+
+- Assume the reader may not know the material's vocabulary. Define each key term inline, in a short clause, the first time it appears: "connascence (fancier dependency types such as two pieces of code that must change together)".
+- Use the material's own terms, not generic replacements; the point is to learn the vocabulary.
+
+## Voice
+
+- No AI slop: no filler verbs ("delve", "leverage", "navigate the landscape"), no restating the question, no hollow conclusions.
+- No em dashes. Use commas, colons, parentheses, or a new sentence.
+- Concrete over abstract: name examples, numbers, and case studies from the material.

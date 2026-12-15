@@ -1,56 +1,83 @@
-# Human deliverables
+# Human Deliverables: The Markdown Wiki
 
-The human layer of Paired Learning is delivered as generated HTML: the material index, chapter cards, and interiorize-and-apply cards. The depth levels are internal vocabulary for the agent and are **never rendered into the HTML**: the user sees named artifacts, not level labels.
+Human-facing deliverables form an Obsidian-compatible Markdown wiki. Markdown is canonical (all judgment lives here); HTML is a generated view produced by the scripts, never hand-edited.
 
-## The depth ladder (internal)
+## Layout
 
-Knowledge follows the Pareto rule: a small fraction of the source yields most of the results, and marginal returns diminish with depth. Each level puts the highest-return knowledge first and makes the next level opt-in:
+```
+learning/<material>/
+  index.md          material index (generated -> index.html)
+  chapters/*.md     chapter cards      (-> chapters/*.html)
+  concepts/*.md     concept cards      (-> concepts/*.html)
+```
 
-- **The material index** (the ~10% of the source that yields ~40% of the results): the comprehensive overview, always generated when a material is first presented or uploaded.
-- **Chapter cards** (→ ~50%): one card per chapter, comprehensive yet brief.
-- **Interiorize-and-apply cards** (→ ~80%, on demand): one card per concept, generated only when requested.
+The wiki mirrors the source's own structure: its parts, its chapters, its order. Concept cards are the only addition, one per cross-chapter idea, cross-linked from the chapters that use it.
 
-## The material index
+## Inline markup (subset)
 
-The front door of the material and the first deliverable of knowledge. It is not a bare navigation list.
+- `**bold**` for keywords (one to three words), `<u>underline</u>` for phrases or short passages; see [human-outlining.md](human-outlining.md).
+- `[[path|label]]` or `[[path]]` for wiki-links, Obsidian-style, **without** the `.md` extension: `[[concepts/trade-off-analysis|trade-off analysis]]`. Both Obsidian and the renderer resolve them.
+- `## ` and `### ` headings, `- ` bullets, paragraphs. That is the whole supported subset.
 
-**Title.** The material's own name (the book title, the course name), never a generic label.
+## Card format (chapters/*.md, concepts/*.md)
 
-**Content.** The comprehensive overview: a short opening paragraph, one meta line, and every topic of the source grouped by the source's own structure, in its own order.
+```markdown
+---
+title: Layered Architecture Style
+type: chapter-card
+backlink: Fundamentals of Software Architecture
+source: Chapter 10
+---
 
-**Expandable topics.** Each topic row expands into a mini-card with its one-line contribution. The page itself therefore delivers the top-of-the-ladder knowledge: the user expands a topic and immediately knows its core contribution.
+## The style in one paragraph
+...
+```
 
-**Links to artifacts.** When a topic's artifact exists (chapter card or concept card), the topic title links to it and the mini-card carries a "Read the material" link. Links appear automatically: the script renders the index last, after all artifacts, so each re-run reflects what has been generated so far.
+Front matter keys: `title`, `type` (`chapter-card` or `concept-card`), `backlink` (the material's name, rendered as the return link), `source` (e.g. `Chapter 10`, `Chapters 2, 4, 18`). The body follows the outlining convention. Links to concepts and sibling chapters use wiki-links.
 
-**Source:** `learning/<material>/level-1.md`, bullets `- **Topic** | one-line contribution | slug` (slug optional; links are emitted only when the artifact exists).
+## Material index format (index.md)
 
-## Chapter cards
+```markdown
+---
+title: Fundamentals of Software Architecture
+type: material-index
+---
+# Fundamentals of Software Architecture
+> Mark Richards & Neal Ford · O'Reilly, 2020 · 24 chapters in 3 parts
 
-One HTML card per chapter: the comprehensive yet brief presentation of that chapter's contents.
+## Overview
+One or two comprehensive paragraphs, with markup.
 
-1. Short opening paragraph (2-3 sentences): what the chapter contributes and why it matters.
-2. Subheadings mirroring the chapter's own structure: its sections, in the source's order.
-3. Bulleted lists under each subheading: one bullet per unit, each with a one-line description.
+## Part I · Foundations (ch 1-8)
+- **1. Introduction** [[chapters/ch01-introduction]]
+  2-4 sentence mini-summary, with markup, continuing on
+  indented lines if needed.
+- **2. Architectural Thinking**
+  Topics without a card yet carry no wiki-link.
+```
 
-Rules: every section appears; compression never becomes omission; one card per chapter, opened on demand from the index. The backlink carries the material's name. **Source:** `chapters/<slug>.md`.
+Rules:
 
-## Interiorize-and-apply cards
+- The `#` title is the material's own name, never a generic label.
+- The `>` line is the byline (author, date, extent).
+- `## Overview` holds the comprehensive overview: every topic of the material, briefly.
+- Each `##` part heading mirrors the source's parts; chips in the HTML derive from them.
+- One topic line per chapter: `- **<num>. <title>**` plus the `[[wiki-link]]` **only when the card file exists**. The description lives on indented lines below it.
 
-One HTML card per concept, generated **on demand** (during teaching or on request).
+## Rendering pipeline
 
-1. The concept: name and the one-sentence core idea to interiorize, in an emphasized line.
-2. Worked example: one example from the source, faithful to it, chosen to show the concept's trade-off in action.
-3. Apply it: a prompt connecting the concept to the user's own current project or problem.
+- `python3 scripts/build-index.py <wiki_dir> [out_dir]`: renders every card, then `index.html` **last**, so the index links reflect every card that exists. This is the one command to run per session sync.
+- `python3 scripts/render-card.py <card.md> [out.html]`: renders a single card to show one artifact without rebuilding everything.
 
-Rules: max one example; exactly one interiorize sentence; exactly one apply-it prompt generated from the user's actual context (ask if none is known). **Source:** `concepts/<slug>.md`.
+## Index behavior in HTML
 
-## Sources and generation: the pipeline
+- The topic title itself is the link when its card exists; otherwise plain text. No separate read buttons, ever.
+- Topic rows are expandable mini-cards showing the mini-summary; the overview and every summary render the wiki's bold and underline markup.
+- Internal depth levels never appear in HTML.
 
-What varies between sources (book, course, slides) is **extraction**: deciding what the core contribution of a chapter is. That is judgment work and belongs to the agent, writing standardized Markdown per the [human-outlining.md](human-outlining.md) convention. What does not vary is the shape of each card, so rendering is script work:
+## Per-session order
 
-1. Agent writes Markdown sources in the material folder (`level-1.md`, `chapters/<slug>.md`, `concepts/<slug>.md`; conventions documented in the script's docstring).
-2. `python scripts/build-cards.py learning/<material> -o learning/<material>` renders the chapter cards, the concept cards, and finally the material index (last, so topic links reflect the artifacts that exist).
-
-**Per-session order** (the workflow's sync step): generate the topic's artifacts → update the agent reference files with anything the source covered that the first skill-creation step missed → re-run the script: the index now links the topic to its material.
-
-Multiple materials are just multiple folders under `learning/`, each with its own index; a course and a book are identical downstream of the Markdown sources.
+1. Write or update Markdown sources (judgment happens here).
+2. Update the agent-side reference with what the skill's first creation step missed.
+3. Run `build-index.py`; new titles light up as links automatically.
+4. Never edit HTML; if it is wrong, fix the Markdown and re-render.
