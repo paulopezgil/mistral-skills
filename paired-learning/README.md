@@ -50,8 +50,8 @@ The skill follows the open Agent Skills standard: a minimal SKILL.md router plus
 ## The workflow
 
 0. **Find material** (if none provided): the agent researches current, industry-standard sources for the goal and presents a ranked shortlist.
-1. **Intake**: the material is outlined (following its own structure), the **Level 1 overview card** is generated (always, at first presentation), the **Level 2 chapter cards** are generated, a skill skeleton is proposed (mapped to the Agent Skills standard), and a curriculum is proposed (units with testable learning outcomes, sequenced for humans). The user approves all of it.
-2. **Session loop**, one unit per session: resume, teach, quiz, distill, sync, with **Level 3 interiorize-and-apply cards** generated on demand. Every quiz miss becomes a flashcard; every session updates the concept map, the reference files, and the progress file.
+1. **Intake**: the material is outlined (following its own structure), the **Level 1 overview card** is generated (always, at first presentation), the **Level 2 chapter cards** are generated, a skill skeleton is proposed (mapped to the Agent Skills standard), and a curriculum is proposed (units with testable learning outcomes, sequenced for humans). All cards are rendered and the **knowledge base index** is rebuilt from the pipeline scripts. The user approves all of it.
+2. **Session loop**, one unit per session: resume, teach, quiz, distill, sync, with **Level 3 interiorize-and-apply cards** generated on demand. Every quiz miss becomes a flashcard; every session updates the concept map, the reference files, and the progress file, and re-renders the cards and index.
 3. **Storage**: the user decides where the skill and the knowledge base live (GitHub, Drive, local, harness-native); if unspecified, the agent uses the most obvious default for each. The skill installs through the harness's skill mechanism (a default, not an obligation); learning materials are canonical Markdown, with HTML as generated views.
 
 The skill grows as you learn: after the first units it already activates on real questions, and by the last unit you and your agent have genuinely covered the same ground.
@@ -62,11 +62,15 @@ The skill grows as you learn: after the first units it already activates on real
 paired-learning/
 ├── SKILL.md                       # Orchestrator: fixed principles + workflow + reference index
 ├── README.md                      # This document
+├── scripts/
+│   ├── build-cards.py             # Markdown sources → Level 1/2/3 HTML cards
+│   └── build-index.py             # Scans learning/ → knowledge base index.html
 └── references/
     ├── human-outlining.md         # The core convention: human-facing outlining and formatting
     ├── level-1.md                 # The overview card (1-page HTML, all topics)
     ├── level-2.md                 # Chapter cards (one HTML card per chapter)
     ├── level-3.md                 # Interiorize-and-apply cards (per concept, on demand)
+    ├── index-and-scripts.md       # The knowledge base index and the generation pipeline
     ├── skill-creation.md          # Source outline to skill skeleton + Agent Skills standard mapping
     ├── curriculum.md              # Building the learning curriculum
     ├── layers-and-formats.md      # Agent vs human vs shared layers; source formats
